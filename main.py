@@ -23,10 +23,8 @@ X_test_vector = vector.transform(X_test)
 reg = LogisticRegression(max_iter=10000, random_state=24, class_weight="balanced")
 reg.fit(X_train_vector, y_train)
 y_pred = reg.predict(X_test_vector)
-# modify the threshold from 0.5 to 0.3
 
-y_proba = reg.predict_proba(X_test_vector)[:, 1]
-y_pred = (y_proba >= 0.3).astype(int)
+
 print(y_test.shape)
 cm = confusion_matrix(y_test, y_pred)
 # TN, FP
